@@ -72,7 +72,7 @@ class SettingController extends Controller
 
         $setting->update($data);
 
-        return back()->with('success', 'সব সেটিংস (Logo, Favicon, About, SEO ও SMTP Email) সফলভাবে আপডেট হয়েছে!');
+        return back()->with('success', 'All settings (Logo, Favicon, About, SEO and SMTP Email) updated successfully!');
     }
 
     public function sendTestMail(Request $request)
@@ -85,9 +85,9 @@ class SettingController extends Controller
                         ->subject('SMTP Test Email — Arshiya Technology');
             });
 
-            return back()->with('success', 'টেস্ট ইমেইল সফলভাবে পাঠানো হয়েছে: ' . $request->test_email);
+            return back()->with('success', 'Test email sent successfully: ' . $request->test_email);
         } catch (\Exception $e) {
-            return back()->with('error', 'ইমেইল পাঠানো যায়নি! SMTP তথ্য চেক করুন। Error: ' . $e->getMessage());
+            return back()->with('error', 'Email could not be sent. Please check your SMTP settings. Error: ' . $e->getMessage());
         }
     }
 }

@@ -10,7 +10,9 @@ use App\Http\Controllers\Admin\{
 // Frontend Routes
 Route::get('/', [FrontendController::class, 'index'])->name('home');
 Route::post('/rfq/submit', [FrontendController::class, 'submitRfq'])->name('rfq.submit');
-
+Route::get('/dashboard', function () {
+    return redirect()->route('admin.dashboard');
+})->middleware(['auth'])->name('dashboard');
 // Admin CMS Routes (Protected by Auth)
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');

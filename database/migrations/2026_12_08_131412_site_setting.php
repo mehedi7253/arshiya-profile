@@ -39,7 +39,7 @@ return new class extends Migration {
         // 3. Corporate Clients & Marquee Partners
         Schema::create('clients', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string('name')->nullable();
             $table->string('sector')->nullable();
             $table->string('logo');
             $table->boolean('is_active')->default(true);

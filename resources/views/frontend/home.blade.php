@@ -3,7 +3,7 @@
 @section('content')
 
 <!-- 1. DYNAMIC HERO BANNER SLIDER -->
-<section id="home" class="bg-white border-bottom">
+<section id="home" class="bg-white">
     <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4500">
         <div class="carousel-indicators">
             @foreach($banners as $index => $banner)
@@ -18,50 +18,93 @@
                     </div>
                 </div>
             @empty
-                <div class="carousel-item active py-5 text-center">
+                <div class="carousel-item active py-5 text-center bg-dark text-white">
                     <h2>Welcome to {{ $setting->company_name ?? 'Arshiya Technology' }}</h2>
                 </div>
             @endforelse
         </div>
         <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
-            <span class="carousel-control-prev-icon bg-dark rounded-circle p-3"></span>
+            <span class="carousel-control-prev-icon bg-dark bg-opacity-75 rounded-circle p-3"></span>
         </button>
         <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
-            <span class="carousel-control-next-icon bg-dark rounded-circle p-3"></span>
+            <span class="carousel-control-next-icon bg-dark bg-opacity-75 rounded-circle p-3"></span>
         </button>
     </div>
+</section>
 
-    <!-- Quick Action Bar -->
-    <div class="container py-3">
-        <div class="bg-light rounded-4 p-3 d-flex flex-wrap justify-content-between align-items-center gap-3 border">
-            <div>
-                <span class="badge bg-info text-dark me-2">Authorized Distributor</span>
-                <span class="fw-semibold text-dark">Genuine & High-Yield ASTA Laser Toners, Cartridges & Corporate IT Accessories</span>
+<!-- 2 TRUST & SERVICE BADGES -->
+<div class="container-fluid trust-badges-section">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-3 justify-content-center">
+        <!-- 1. 24 Hours Support -->
+        <div class="col">
+            <div class="trust-badge-card">
+                <div class="trust-icon-box">
+                    <i class="bi bi-headset"></i>
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-0" style="font-size: 0.9rem; color: var(--navy);">24/7 Support</h6>
+                    <small class="text-muted d-block" style="font-size: 0.76rem;">Dedicated Helpdesk</small>
+                </div>
             </div>
-            <div class="d-flex gap-2">
-                <a href="#products" class="btn btn-brand btn-sm px-3 py-2">Browse Catalog</a>
-                <button class="btn btn-outline-dark btn-sm px-3 py-2" data-bs-toggle="offcanvas" data-bs-target="#rfqDrawer">Request Bulk Quote</button>
+        </div>
+
+        <!-- 2. Return Policy -->
+        <div class="col">
+            <div class="trust-badge-card">
+                <div class="trust-icon-box">
+                    <i class="bi bi-arrow-repeat"></i>
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-0" style="font-size: 0.9rem; color: var(--navy);">Easy Return Policy</h6>
+                    <small class="text-muted d-block" style="font-size: 0.76rem;">Hassle-Free Replacement</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Fast Delivery -->
+        <div class="col">
+            <div class="trust-badge-card">
+                <div class="trust-icon-box">
+                    <i class="bi bi-lightning-charge-fill"></i>
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-0" style="font-size: 0.9rem; color: var(--navy);">Fast Delivery</h6>
+                    <small class="text-muted d-block" style="font-size: 0.76rem;">Express Nationwide Shipping</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Corporate Support -->
+        <div class="col">
+            <div class="trust-badge-card">
+                <div class="trust-icon-box">
+                    <i class="bi bi-building-check"></i>
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-0" style="font-size: 0.9rem; color: var(--navy);">Corporate Support</h6>
+                    <small class="text-muted d-block" style="font-size: 0.76rem;">Bulk B2B & VAT Challan</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Authentic Product -->
+        <div class="col">
+            <div class="trust-badge-card">
+                <div class="trust-icon-box">
+                    <i class="bi bi-patch-check-fill"></i>
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-0" style="font-size: 0.9rem; color: var(--navy);">100% Authentic</h6>
+                    <small class="text-muted d-block" style="font-size: 0.76rem;">Genuine & Sealed Products</small>
+                </div>
             </div>
         </div>
     </div>
-</section>
+</div>
 
-<!-- 2. DYNAMIC PARTNER & CLIENT LOGO MARQUEE -->
-<section class="marquee-wrapper py-3">
-    <div class="marquee-track align-items-center">
-        @for($loopCount = 0; $loopCount < 2; $loopCount++)
-            @foreach($clients as $client)
-                <div class="d-inline-flex align-items-center gap-2 mx-4 px-3 py-1 bg-light rounded-pill border">
-                    <img src="{{ asset($client->logo) }}" alt="{{ $client->name }}" height="30" style="object-fit:contain;">
-                    <span class="fw-semibold small text-secondary">{{ $client->name }}</span>
-                </div>
-            @endforeach
-        @endfor
-    </div>
-</section>
 
 <!-- 3. DYNAMIC MISSION & VISION -->
-<section id="mission-vision" class="py-5" style="background: var(--off-white);">
+<section id="mission-vision" class="py-4" style="background: var(--off-white);">
     <div class="container">
         <div class="text-center mb-5">
             <span class="badge bg-info-subtle text-info-emphasis px-3 py-2 rounded-pill mb-2">OUR PURPOSE</span>
@@ -97,6 +140,27 @@
         </div>
     </div>
 </section>
+
+
+<!-- 2. DYNAMIC PARTNER & CLIENT LOGO MARQUEE (LARGER & CLEAN) -->
+<section class="marquee-wrapper py-4">
+    <div class="container text-center mb-3">
+        <span class="text-uppercase fw-bold text-muted" style="font-size: 0.75rem; letter-spacing: 0.1em;">
+            Trusted by Leading Banks, Corporates & Institutions
+        </span>
+    </div>
+    <div class="marquee-track">
+        @for($loopCount = 0; $loopCount < 2; $loopCount++)
+            @foreach($clients as $client)
+                <div class="marquee-logo-box" title="{{ $client->name }}">
+                    <img src="{{ asset($client->logo) }}" alt="{{ $client->name }}">
+                </div>
+            @endforeach
+        @endfor
+    </div>
+</section>
+
+
 
 <!-- 4. DYNAMIC ABOUT US -->
 <section id="about" class="py-5 bg-white">
@@ -186,7 +250,7 @@
         </div>
         <div class="row g-4 justify-content-center">
             @foreach($clients as $client)
-                <div class="col-6 col-md-4 col-lg">
+                <div class="col-6 col-md-4 col-lg-3">
                     <div class="client-card">
                         <div class="client-logo-box">
                             <img src="{{ asset($client->logo) }}" alt="{{ $client->name }}">

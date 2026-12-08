@@ -30,7 +30,7 @@ class ReviewController extends Controller
         }
 
         Review::create($data);
-        return back()->with('success', 'নতুন ক্লায়েন্ট রিভিউ যুক্ত হয়েছে!');
+        return back()->with('success', 'New client review added successfully!');
     }
 
     public function update(Request $request, Review $review)
@@ -50,12 +50,12 @@ class ReviewController extends Controller
         }
 
         $review->update($data);
-        return back()->with('success', 'রিভিউ আপডেট হয়েছে!');
+        return back()->with('success', 'Review updated successfully!');
     }
 
     public function destroy(Review $review)
     {
         $review->delete();
-        return back()->with('success', 'রিভিউ ডিলিট করা হয়েছে।');
+        return back()->with('success', 'Review deleted successfully.');
     }
 }

@@ -17,7 +17,7 @@ class ClientController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'name'   => 'required|string|max:255',
+            'name'   => 'nullable|string|max:255',
             'sector' => 'nullable|string|max:255',
             'logo'   => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
@@ -25,13 +25,13 @@ class ClientController extends Controller
         $data['logo'] = 'storage/' . $request->file('logo')->store('clients', 'public');
         Client::create($data);
 
-        return back()->with('success', 'নতুন কর্পোরেট ক্লায়েন্ট যুক্ত হয়েছে!');
+        return back()->with('success', 'New Client Added Successfully!');
     }
 
     public function update(Request $request, Client $client)
     {
         $data = $request->validate([
-            'name'   => 'required|string|max:255',
+            'name'   => 'nullable|string|max:255',
             'sector' => 'nullable|string|max:255',
             'logo'   => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
@@ -42,12 +42,12 @@ class ClientController extends Controller
         }
 
         $client->update($data);
-        return back()->with('success', 'ক্লায়েন্ট তথ্য আপডেট হয়েছে!');
+        return back()->with('success', 'Client information updated successfully!');
     }
 
     public function destroy(Client $client)
     {
         $client->delete();
-        return back()->with('success', 'ক্লায়েন্ট ডিলিট করা হয়েছে।');
+        return back()->with('success', 'Client deleted successfully.');
     }
 }

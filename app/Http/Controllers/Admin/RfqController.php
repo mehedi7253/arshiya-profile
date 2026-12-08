@@ -15,10 +15,10 @@ class RfqController extends Controller
     public function updateStatus(Request $request, RfqRequest $rfq) {
         $request->validate(['status' => 'required|in:pending,quoted,delivered']);
         $rfq->update(['status' => $request->status]);
-        return back()->with('success', 'RFQ স্ট্যাটাস আপডেট হয়েছে!');
+        return back()->with('success', 'RFQ status updated successfully!');
     }
     public function destroy(RfqRequest $rfq) {
         $rfq->delete();
-        return back()->with('success', 'RFQ ডিলিট করা হয়েছে।');
+        return back()->with('success', 'RFQ deleted successfully.');
     }
 }

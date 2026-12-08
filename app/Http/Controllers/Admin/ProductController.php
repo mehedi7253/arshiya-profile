@@ -32,7 +32,7 @@ class ProductController extends Controller
         }
 
         Product::create($data);
-        return back()->with('success', 'নতুন প্রোডাক্ট ক্যাটালগে যুক্ত হয়েছে!');
+        return back()->with('success', 'New Product Added Successfully!');
     }
 
     public function update(Request $request, Product $product)
@@ -54,12 +54,12 @@ class ProductController extends Controller
         }
 
         $product->update($data);
-        return back()->with('success', 'প্রোডাক্ট আপডেট হয়েছে!');
+        return back()->with('success', 'Product updated successfully!');
     }
 
     public function destroy(Product $product)
     {
         $product->delete();
-        return back()->with('success', 'প্রোডাক্ট ডিলিট করা হয়েছে।');
+        return back()->with('success', 'Product deleted successfully.');
     }
 }

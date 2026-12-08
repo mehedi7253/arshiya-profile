@@ -39,14 +39,14 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
-                    <div class="mb-3">
+                    {{-- <div class="mb-3">
                         <label class="form-label fw-semibold">Organization Name *</label>
                         <input type="text" name="name" class="form-control" value="{{ $client->name }}" required>
                     </div>
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Industry / Sector</label>
                         <input type="text" name="sector" class="form-control" value="{{ $client->sector }}">
-                    </div>
+                    </div> --}}
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Change Logo (Optional)</label>
                         <input type="file" name="logo" class="form-control" accept="image/*">
@@ -75,14 +75,14 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
-                <div class="mb-3">
+                {{-- <div class="mb-3">
                     <label class="form-label fw-semibold">Organization / Company Name *</label>
                     <input type="text" name="name" class="form-control" required>
                 </div>
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Industry / Sector</label>
                     <input type="text" name="sector" class="form-control">
-                </div>
+                </div> --}}
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Company Logo *</label>
                     <input type="file" name="logo" class="form-control" accept="image/*" required>

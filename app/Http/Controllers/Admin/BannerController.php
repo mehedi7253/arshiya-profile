@@ -26,7 +26,7 @@ class BannerController extends Controller
         $data['image'] = 'storage/' . $request->file('image')->store('banners', 'public');
         Banner::create($data);
 
-        return back()->with('success', 'নতুন ব্যানার সফলভাবে যুক্ত হয়েছে!');
+        return back()->with('success', 'New banner has been added successfully!');
     }
 
     public function update(Request $request, Banner $banner)
@@ -44,12 +44,12 @@ class BannerController extends Controller
         }
 
         $banner->update($data);
-        return back()->with('success', 'ব্যানার আপডেট হয়েছে!');
+        return back()->with('success', 'Banner updated successfully!');
     }
 
     public function destroy(Banner $banner)
     {
         $banner->delete();
-        return back()->with('success', 'ব্যানার ডিলিট করা হয়েছে।');
+        return back()->with('success', 'Banner deleted successfully.');
     }
 }
