@@ -28,6 +28,23 @@ class ClientController extends Controller
         return back()->with('success', 'নতুন কর্পোরেট ক্লায়েন্ট যুক্ত হয়েছে!');
     }
 
+    public function update(Request $request, Client $client)
+    {
+        $data = $request->validate([
+            'name'   => 'required|string|max:255',
+            'sector' => 'nullable|string|max:255',
+            'logo'   => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+        ]);
+
+        $data['is_active'] = $request->has('is_active');
+        if ($request->hasFile('logo')) {
+            $data['logo'] = 'storage/' . $request->file('logo')->store('clients', 'public');
+        }
+
+        $client->update($data);
+        return back()->with('success', 'ক্লায়েন্ট তথ্য আপডেট হয়েছে!');
+    }
+
     public function destroy(Client $client)
     {
         $client->delete();

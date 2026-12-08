@@ -26,6 +26,9 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::get('/rfq', [RfqController::class, 'index'])->name('rfq.index');
     Route::patch('/rfq/{rfq}/status', [RfqController::class, 'updateStatus'])->name('rfq.status');
     Route::delete('/rfq/{rfq}', [RfqController::class, 'destroy'])->name('rfq.destroy');
+    Route::get('/settings', [SettingController::class, 'edit'])->name('settings.edit');
+    Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
+    Route::post('/settings/test-mail', [SettingController::class, 'sendTestMail'])->name('settings.test_mail');
 });
 
 require __DIR__.'/auth.php';

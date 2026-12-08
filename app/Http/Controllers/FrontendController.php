@@ -31,6 +31,31 @@ class FrontendController extends Controller
 
         $rfq = RfqRequest::create($validated);
 
+        // Send Email Notification to Admin if SMTP is configured
+        $setting = SiteSetting::first();
+        if ($setting && !empty($setting->mail_host) && !empty($setting->admin_notify_email)) {
+            try {
+                $itemsList = collect($validated['items'])
+                    ->map(fn($i) => "- {$i['name']} ({$i['sku']}) x {$i['qty']}")
+                    ->implode("\n");
+
+                $body = "New Corporate RFQ Request (#RFQ-" . (1000 + $rfq->id) . ")\n\n"
+                    . "Company: {$validated['company_name']}\n"
+                    . "Contact Person: {$validated['contact_person']}\n"
+                    . "Phone: {$validated['phone']}\n"
+                    . "Email: " . ($validated['email'] ?? 'N/A') . "\n\n"
+                    . "Requested Items:\n{$itemsList}\n\n"
+                    . "Notes: " . ($validated['notes'] ?? 'None');
+
+                \Illuminate\Support\Facades\Mail::raw($body, function ($msg) use ($setting, $rfq) {
+                    $msg->to($setting->admin_notify_email)
+                        ->subject("New RFQ Quote Request #RFQ-" . (1000 + $rfq->id));
+                });
+            } catch (\Exception $e) {
+                // Silently ignore mail failure so RFQ still saves in DB
+            }
+        }
+
         return response()->json([
             'success' => true,
             'rfq_id'  => 'RFQ-' . (1000 + $rfq->id),

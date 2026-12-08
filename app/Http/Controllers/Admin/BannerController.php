@@ -22,10 +22,29 @@ class BannerController extends Controller
             'image'      => 'required|image|mimes:jpg,jpeg,png,webp|max:4096',
         ]);
 
+        $data['sort_order'] = $data['sort_order'] ?? 1;
         $data['image'] = 'storage/' . $request->file('image')->store('banners', 'public');
         Banner::create($data);
 
-        return back()->with('success', 'নতুন ব্যানার যুক্ত হয়েছে!');
+        return back()->with('success', 'নতুন ব্যানার সফলভাবে যুক্ত হয়েছে!');
+    }
+
+    public function update(Request $request, Banner $banner)
+    {
+        $data = $request->validate([
+            'title'      => 'required|string|max:255',
+            'sort_order' => 'nullable|integer',
+            'is_active'  => 'nullable|boolean',
+            'image'      => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
+        ]);
+
+        $data['is_active'] = $request->has('is_active');
+        if ($request->hasFile('image')) {
+            $data['image'] = 'storage/' . $request->file('image')->store('banners', 'public');
+        }
+
+        $banner->update($data);
+        return back()->with('success', 'ব্যানার আপডেট হয়েছে!');
     }
 
     public function destroy(Banner $banner)
