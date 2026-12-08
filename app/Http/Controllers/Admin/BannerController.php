@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Banner;
+use Illuminate\Http\Request;
+
+class BannerController extends Controller
+{
+    public function index()
+    {
+        $banners = Banner::orderBy('sort_order')->get();
+        return view('admin.banners.index', compact('banners'));
+    }
+
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'title'      => 'required|string|max:255',
+            'sort_order' => 'nullable|integer',
+            'image'      => 'required|image|mimes:jpg,jpeg,png,webp|max:4096',
+        ]);
+
+        $data['image'] = 'storage/' . $request->file('image')->store('banners', 'public');
+        Banner::create($data);
+
+        return back()->with('success', 'নতুন ব্যানার যুক্ত হয়েছে!');
+    }
+
+    public function destroy(Banner $banner)
+    {
+        $banner->delete();
+        return back()->with('success', 'ব্যানার ডিলিট করা হয়েছে।');
+    }
+}
